@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>J & J Professional Cleaning Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    /* --- BASE STYLES --- */
+
+    p {
+      color: lightgreen;
+    }
+    :root {
+      --primary-color: #2a9d8f;
+      --primary-dark: #21776a;
+      --secondary-color: #264653;
+      --light-color: #f4f4f9;
+      --dark-color: #121212;
+      --text-color: #333;
+      --text-light: #fff;
+      --transition: 0.3s ease;
+      --shadow: rgba(0, 0, 0, 0.15);
+      --bg-light: #ffffff;
+      --bg-dark: #1e1e1e;
+    }
+
+    [data-theme='dark'] {
+      --primary-color: #52b788;
+      --primary-dark: #3e8e61;
+      --secondary-color: #d4f0e9;
+      --light-color: #121212;
+      --dark-color: #f4f4f9;
+      --text-color: #ddd;
+      --text-light: #121212;
+      --bg-light: #1e1e1e;
+      --bg-dark: #f4f4f9;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Open Sans', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Poppins', sans-serif;
+      color: var(--primary-dark);
+      margin-top: 0;
+    }
+
+    a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a:hover, a:focus {
+      color: var(--primary-dark);
+      outline: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* --- HEADER & NAV --- */
+    header {
+      background: var(--primary-color);
+      color: var(--text-light);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+    }
+
+    nav .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      user-select: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: var(--text-light);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 6px 0;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 2px;
+      background: var(--text-light);
+      transition: width 0.3s ease;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+    }
+
+    nav ul li a:hover::after,
+    nav ul li a:focus::after {
+      width: 100%;
+    }
+
+    /* --- HERO SECTION --- */
+    #hero {
+      position: relative;
+      height: 85vh;
+      background: linear-gradient(
+          rgba(42, 157, 143, 0.7),
+          rgba(42, 157, 143, 0.7)
+        ),
+        url('https://images.unsplash.com/photo-1581579183960-07c88a20f010?auto=format&fit=crop&w=1470&q=80')
+          center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--text-light);
+      padding: 0 1rem;
+      transition: background var(--transition);
+    }
+
+    #hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      max-width: 800px;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    }
+
+    #hero p {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      max-width: 600px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    #hero button {
+      background: var(--secondary-color);
+      border: none;
+      color: var(--text-light);
+      padding: 0.9rem 2.5rem;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: background 0.3s ease;
+    }
+
+    #hero button:hover, #hero button:focus {
+      background: var(--primary-dark);
+      outline: none;
+    }
+
+    /* --- SECTION GENERAL --- */
+    section {
+      max-width: 1100px;
+      margin: 4rem auto;
+      padding: 0 1rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2, h3 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: var(--primary-dark);
+    }
+
+    /* --- SERVICES CARDS --- */
+    .services {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--bg-light);
+      border-radius: 12px;
+      box-shadow: 0 6px 15px var(--shadow);
+      width: 280px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+
+    .service-card:hover, .service-card:focus-within {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px var(--shadow);
+    }
+
+    .service-card i {
+      font-size: 3rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .service-card h4 {
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+      color: var(--secondary-color);
+    }
+
+    /* --- ABOUT --- */
+    .about {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about img {
+      max-width: 400px;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px var(--shadow);
+      flex-shrink: 0;
+    }
+
+    .about-text {
+      max-width: 600px;
+      font-size: 1.1rem;
+      color: var(--text-color);
+    }
+
+    /* --- TESTIMONIALS --- */
+    .testimonials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: var(--bg-light);
+      box-shadow: 0 8px 20px var(--shadow);
+      border-radius: 12px;
+      width: 300px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .testimonial-card:hover, .testimonial-card:focus-within {
+      transform: translateY(-8px);
+    }
+
+    .testimonial-photo {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 0.75rem;
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+      color: var(--secondary-color);
+      margin-bottom: 0.3rem;
+    }
+
+    .testimonial-stars {
+      color: #ffb400;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-text {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--text-color);
+    }
+
+    /* --- CONTACT FORM --- */
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    label {
+      font-weight: 600;
+      color: var(--secondary-color);
+    }
+
+    input[type='text'],
+    input[type='email'],
+    textarea,
+    select,
+    input[type='date'],
+    input[type='time'] {
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      border: 1.5px solid #ccc;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      background: var(--bg-light);
+      color: var(--text-color);
+    }
+
+    input[type='text']:focus,
+    input[type='email']:focus,
+    textarea:focus,
+    select:focus,
+    input[type='date']:focus,
+    input[type='time']:focus {
+      border-color: var(--primary-color);
+      outline: none;
+      box-shadow: 0 0 5px var(--primary-color);
+      background: var(--bg-light);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    button[type='submit'] {
+      background: var(--primary-color);
+      color: var(--text-light);
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(42, 157, 143, 0.6);
+      transition: background 0.3s ease;
+    }
+
+    button[type='submit']:hover,
+    button[type='submit']:focus {
+      background: var(--primary-dark);
+      outline: none;
+    }
+
+    /* --- FAQ ACCORDION --- */
+    .faq-item {
+      max-width: 700px;
+      margin: 1rem auto;
+      border-bottom: 1.5px solid #ddd;
+    }
+
+    .faq-question {
+      cursor: pointer;
+      padding: 1rem;
+      background: var(--primary-color);
+      color: var(--text-light);
+      font-weight: 600;
+      border-radius: 6px 6px 0 0;
+      user-select: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s ease;
+    }
+
+    .faq-question:hover,
+    .faq-question:focus {
+      background: var(--primary-dark);
+      outline: none;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      background: var(--bg-light);
+      padding: 0 1rem;
+      color: var(--text-color);
+      border-radius: 0 0 6px 6px;
+    }
+
+    .faq-answer.open {
+      padding: 1rem;
+      max-height: 400px; /* ample max height */
+    }
+
+    .faq-icon {
+      font-size: 1.2rem;
+      transition: transform 0.4s ease;
+    }
+
+    .faq-icon.open {
+      transform: rotate(45deg);
+    }
+
+    /* --- COUNTERS --- */
+    .counters {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin: 3rem 0;
+      flex-wrap: wrap;
+      color: var(--primary-dark);
+    }
+
+    .counter-item {
+      text-align: center;
+      background: var(--bg-light);
+      border-radius: 12px;
+      box-shadow: 0 8px 20px var(--shadow);
+      padding: 1.5rem 2.5rem;
+      width: 180px;
+    }
+
+    .counter-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 0.3rem;
+    }
+
+    .counter-label {
+      font-weight: 600;
+    }
+
+    /* --- BACK TO TOP BUTTON --- */
+    #backToTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--primary-color);
+      color: var(--text-light);
+      border: none;
+      padding: 0.7rem 1rem;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px var(--shadow);
+      display: none;
+      z-index: 1000;
+      transition: background 0.3s ease;
+    }
+
+    #backToTop:hover,
+    #backToTop:focus {
+      background: var(--primary-dark);
+      outline: none;
+    }
+
+    /* --- DARK MODE TOGGLE --- */
+    .dark-mode-toggle {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background: var(--primary-color);
+      border-radius: 30px;
+      width: 50px;
+      height: 26px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px var(--shadow);
+      display: flex;
+      align-items: center;
+      padding: 3px 5px;
+      z-index: 10000;
+      user-select: none;
+      transition: background 0.3s ease;
+    }
+
+    .dark-mode-toggle:hover {
+      background: var(--primary-dark);
+    }
+
+    .toggle-circle {
+      background: var(--text-light);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+    }
+
+    [data-theme='dark'] .toggle-circle {
+      transform: translateX(24px);
+      background: var(--primary-dark);
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 1rem;
+      }
+
+      #hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .services {
+        justify-content: center;
+      }
+
+      .about {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      nav {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .service-card, .testimonial-card, .counter-item {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav role="navigation" aria-label="Primary navigation">
+    <div class="logo" tabindex="0">J & J Professional Cleaning Services</div>
+    <ul>
+      <li><a href="#hero" tabindex="0">Home</a></li>
+      <li><a href="#services" tabindex="0">Services</a></li>
+      <li><a href="#booking" tabindex="0">Book Now</a></li>
+      <li><a href="#faq" tabindex="0">FAQ</a></li>
+      <li><a href="#contact" tabindex="0">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="dark-mode-toggle" role="button" aria-label="Toggle dark mode" tabindex="0">
+  <div class="toggle-circle"></div>
+</div>
+
+<section id="hero" aria-label="Welcome section">
+  <h1>Professional Cleaning Services<br> for Your Home & Office</h1>
+  <p>Reliable, eco-friendly, and affordable <br><br> Single, Weekly, By-Weekly, Monthly <br><br> Fully Insured. Free Estimates</p>
+  <button id="scrollToBooking" aria-label="Book a cleaning service now">Book Now</button>
+</section>
+
+<section id="services" aria-la bel="Our Cleaning Services">
+  <h2>Our Services</h2>
+  <div class="services">
+    <article class="service-card" tabindex="0">
+      <i class="fas fa-home"></i>
+      <h4>Home Cleaning</h4>
+      <p>Thorough cleaning for all rooms to make your home sparkle.</p>
+    </article>
+    <article class="service-card" tabindex="0">
+      <i class="fas fa-building"></i>
+      <h4>Office Cleaning</h4>
+      <p>Keep your workspace tidy and professional with our expert team.</p>
+    </article>
+    <article class="service-card" tabindex="0">
+      <i class="fas fa-broom"></i>
+      <h4>Deep Cleaning</h4>
+      <p>Intensive cleaning that reaches every corner and surface.</p>
+    </article>
+    <article class="service-card" tabindex="0">
+      <i class="fas fa-hand-sparkles"></i>
+      <h4>Other Services</h4>
+      <p>Re-ocurring Home Cleaning, Move-in/Move-out, Post Construction and more!</p>
+    </article>
+  </div>
+</section>
+
+<section id="counters" aria-label="Our achievements">
+  <div class="counters">
+    <div class="counter-item">
+      <div class="counter-number" data-target="1500">0</div>
+      <div class="counter-label">Homes Cleaned</div>
+    </div>
+    <div class="counter-item">
+      <div class="counter-number" data-target="250">0</div>
+      <div class="counter-label">Offices Served</div>
+    </div>
+    <div class="counter-item">
+      <div class="counter-number" data-target="10">0</div>
+      <div class="counter-label">Years Experience</div>
+    </div>
+    <div class="counter-item">
+      <div class="counter-number" data-target="5000">0</div>
+      <div class="counter-label">Happy Clients</div>
+    </div>
+  </div>
+</section>
+
+<section id="booking" aria-label="Book a cleaning service">
+  <h2>Book Your Cleaning Service</h2>
+  <form id="bookingForm" novalidate>
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" placeholder="Your full name" required aria-required="true" />
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" placeholder="Your email" required aria-required="true" />
+
+    <label for="service">Select Service</label>
+    <select id="service" name="service" required aria-required="true">
+      <option value="">-- Choose a Service --</option>
+      <option value="home">Home Cleaning</option>
+      <option value="office">Office Cleaning</option>
+      <option value="deep">Deep Cleaning</option>
+      <option value="sanitization">Sanitization</option>
+    </select>
+
+    <label for="date">Preferred Date</label>
+    <input type="date" id="date" name="date" required aria-required="true" min="" />
+
+    <label for="time">Preferred Time</label>
+    <input type="time" id="time" name="time" required aria-required="true" />
+
+    <label for="notes">Additional Notes</label>
+    <textarea id="notes" name="notes" placeholder="Any special requests?"></textarea>
+
+    <button type="submit">Submit Booking</button>
+  </form>
+  <p id="bookingMessage" role="alert" style="color: green; font-weight: 600; margin-top: 1rem;"></p>
+</section>
+
+<section id="faq" aria-label="Frequently Asked Questions">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false" aria-controls="faq1" id="faq1-btn">
+      What areas do you serve?
+      <span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer" id="faq1" role="region" aria-labelledby="faq1-btn">
+      We serve all metropolitan areas within 50 miles radius.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false" aria-controls="faq2" id="faq2-btn">
+      Are your cleaning products safe?
+      <span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer" id="faq2" role="region" aria-labelledby="faq2-btn">
+      Yes! We use eco-friendly and non-toxic cleaning products.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false" aria-controls="faq3" id="faq3-btn">
+      How do I reschedule my booking?
+      <span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer" id="faq3" role="region" aria-labelledby="faq3-btn">
+      Contact us via phone or email at least 24 hours in advance.
+    </div>
+  </div>
+</section>
+
+<section id="contact" aria-label="Contact Us">
+  <h2>Contact Us</h2>
+  <p style="max-width:600px; margin: 0 auto 2rem auto; text-align:center; color: var(--text-color);">
+    Have questions? Reach out to us anytime, and we'll get back to you promptly.
+  </p>
+  <form id="contactForm" novalidate>
+    <label for="contactName">Name</label>
+    <input type="text" id="contactName" name="contactName" placeholder="Your name" required aria-required="true" />
+
+    <label for="contactEmail">Email</label>
+    <input type="email" id="contactEmail" name="contactEmail" placeholder="Your email" required aria-required="true" />
+
+    <label for="contactMessage">Message</label>
+    <textarea id="contactMessage" name="contactMessage" placeholder="Your message" required aria-required="true"></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+  <p id="contactMessageStatus" role="alert" style="color: green; font-weight: 600; margin-top: 1rem;"></p>
+</section>
+
+<button id="backToTop" aria-label="Back to top" title="Back to top">&#8679;</button>
+
+<script>
+  // Smooth scroll to booking section
+  document.getElementById('scrollToBooking').addEventListener('click', () => {
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Animate counters when visible
+  function animateCounter(el) {
+    const target = +el.getAttribute('data-target');
+    const duration = 2000;
+    let start = 0;
+    let startTime = null;
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const progress = timestamp - startTime;
+      const current = Math.min(Math.floor((progress / duration) * target), target);
+      el.textContent = current;
+      if (progress < duration) {
+        window.requestAnimationFrame(step);
+      } else {
+        el.textContent = target;
+      }
+    }
+    window.requestAnimationFrame(step);
+  }
+
+  // Observe counters for animation
+  const counters = document.querySelectorAll('.counter-number');
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 1 });
+
+  counters.forEach(counter => {
+    counterObserver.observe(counter);
+  });
+
+  // FAQ Accordion functionality
+  const faqButtons = document.querySelectorAll('.faq-question');
+  faqButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      faqButtons.forEach(btn => {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.querySelector('.faq-icon').classList.remove('open');
+        btn.nextElementSibling.classList.remove('open');
+      });
+      if (!expanded) {
+        button.setAttribute('aria-expanded', 'true');
+        button.querySelector('.faq-icon').classList.add('open');
+        button.nextElementSibling.classList.add('open');
+      }
+    });
+  });
+
+  // Back to top button show/hide
+  const backToTopBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      backToTopBtn.style.display = 'block';
+    } else {
+      backToTopBtn.style.display = 'none';
+    }
+  });
+
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Dark mode toggle
+  const darkModeToggle = document.querySelector('.dark-mode-toggle');
+  const root = document.documentElement;
+
+  function setTheme(theme) {
+    if (theme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      root.removeAttribute('data-theme');
+      localStorage.setItem('theme', 'light');
+    }
+  }
+
+  // Load theme from localStorage or system preference
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    setTheme('dark');
+  } else {
+    setTheme('light');
+  }
+
+  darkModeToggle.addEventListener('click', () => {
+    if (root.getAttribute('data-theme') === 'dark') {
+      setTheme('light');
+    } else {
+      setTheme('dark');
+    }
+  });
+
+  darkModeToggle.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      darkModeToggle.click();
+    }
+  });
+
+  // Booking form validation & submission simulation
+  const bookingForm = document.getElementById('bookingForm');
+  const bookingMessage = document.getElementById('bookingMessage');
+
+  // Set min date for date picker as today
+  const dateInput = document.getElementById('date');
+  dateInput.min = new Date().toISOString().split('T')[0];
+
+  bookingForm.addEventListener('submit', e => {
+    e.preventDefault();
+    bookingMessage.textContent = '';
+    if (!bookingForm.checkValidity()) {
+      bookingForm.reportValidity();
+      return;
+    }
+    // Simulate sending form
+    bookingMessage.style.color = 'green';
+    bookingMessage.textContent = 'Thank you for your booking! We will contact you shortly.';
+    bookingForm.reset();
+  });
+
+  // Contact form validation & submission simulation
+  const contactForm = document.getElementById('contactForm');
+  const contactMessageStatus = document.getElementById('contactMessageStatus');
+
+  contactForm.addEventListener('submit', e => {
+    e.preventDefault();
+    contactMessageStatus.textContent = '';
+    if (!contactForm.checkValidity()) {
+      contactForm.reportValidity();
+      return;
+    }
+    contactMessageStatus.style.color = 'green';
+    contactMessageStatus.textContent = 'Message sent successfully! We will get back to you soon.';
+    contactForm.reset();
+  });
+
+  // Scroll reveal for sections
+  const sections = document.querySelectorAll('section');
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  sections.forEach(section => revealObserver.observe(section));
+
+</script>
+</body>
+</html>
+
+
+
+
